@@ -1,0 +1,27 @@
+.Popin {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    z-index: 100;
+}
+
+.content-popin {
+    position: absolute;
+    background-color: var(--color-black);
+    padding: 20px;
+    border-radius: 10px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    animation: 0.5s forwards popinAppear;
+}
+
+@keyframes popinAppear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+    
+}

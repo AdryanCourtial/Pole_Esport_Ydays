@@ -1,0 +1,18 @@
+.side-admin {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px;
+    border-right: 1px solid #ccc;
+}
+
+.side-admin-item {
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.side-admin-item:hover {
+    text-decoration: underline;
+}

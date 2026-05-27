@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # Base de données MySQL
+  db:
+    image: mysql:8.0
+    container_name: esport_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: esport_db
+      MYSQL_USER: esport_user
+      MYSQL_PASSWORD: esport_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - esport_network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  # Backend Node.js
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile
+    container_name: esport_backend
+    environment:
+      NODE_ENV: development
+      DATABASE_URL: mysql://esport_user:esport_password@db:3306/esport_db
+      PORT: 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./Backend/src:/app/src
+      - ./Backend/prisma:/app/prisma
+    networks:
+      - esport_network
+    command: npm run dev
+
+  # Frontend React
+  frontend:
+    build:
+      context: ./Frontend
+      dockerfile: Dockerfile
+    container_name: esport_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000
+    volumes:
+      - ./Frontend/src:/app/src
+      - ./Frontend/public:/app/public
+    networks:
+      - esport_network
+    command: npm run dev
+
+volumes:
+  mysql_data:
+
+networks:
+  esport_network:
+    driver: bridge

@@ -1,0 +1,21 @@
+.pins {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--color-primary);
+    background: radial-gradient(circle at 50%, var(--color-tertiary), var(--color-primary));
+    animation: pulse 2s infinite;
+    border-radius: 100%;
+}
+
+@keyframes pulse {
+    0% {
+        scale: 1;
+    }
+    70% {
+        scale: 1.2;
+    }
+    100% {
+        scale: 1;
+    }
+    
+}

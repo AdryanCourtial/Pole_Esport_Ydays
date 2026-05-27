@@ -1,0 +1,180 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+////////////////////
+// USERS & ROLES //
+////////////////////
+
+model User {
+  id            String  @id @default(uuid())
+  discordId     String  @unique
+  username      String
+  discriminator String
+  avatar        String?
+  globalName    String?
+  accentColor   Int?
+  bannerColor   String?
+  locale        String?
+  mfaEnabled    Boolean
+  premiumType   Int?
+  publicFlags   Int?
+  flags         Int?
+
+  firstName String
+  lastName  String
+  email     String @unique
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  roleId String
+  role   Role   @relation(fields: [roleId], references: [id])
+
+  sectorId String?
+  sector   Sector? @relation(fields: [sectorId], references: [id])
+
+  captainedTeams  Team[]       @relation("TeamCaptain")
+  teamMemberships TeamMember[]
+
+  @@map("users")
+}
+
+model Role {
+  id   String @id @default(uuid())
+  role String
+
+  users User[]
+
+  @@map("roles")
+}
+
+model Sector {
+  id   String @id @default(uuid())
+  name String
+
+  users User[]
+
+  @@map("sectors")
+}
+
+////////////////
+// GAMES     //
+////////////////
+
+model Game {
+  id        String @id @default(uuid())
+  name      String
+  image_url String
+
+  tournaments Tournament[]
+
+  @@map("games")
+}
+
+////////////////
+// TOURNAMENT //
+////////////////
+
+model Tournament {
+  id                      String  @id @default(uuid())
+  name                    String
+  description             String? @db.LongText
+  condition_participation String? @db.LongText
+
+  maxPlayers     Int @default(16)
+  playersPerTeam Int @default(1)
+
+  registrationStart DateTime
+  registrationEnd   DateTime
+  tournamentDate    DateTime
+
+  gameId String
+  game   Game   @relation(fields: [gameId], references: [id])
+
+  teams   Team[]
+  results TournamentResult[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("tournaments")
+}
+
+//////////////
+// TEAMS    //
+//////////////
+
+enum TeamStatus {
+  INCOMPLETE
+  COMPLETE
+  DISBANDED
+}
+
+model Team {
+  id        String  @id @default(uuid())
+  name      String?
+  image_url String?
+
+  status TeamStatus @default(INCOMPLETE)
+
+  tournamentId String
+  captainId    String
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+  captain    User       @relation("TeamCaptain", fields: [captainId], references: [id])
+
+  members TeamMember[]
+  result  TournamentResult?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@map("teams")
+}
+
+////////////////////////
+// TEAM <-> USER LINK //
+////////////////////////
+
+model TeamMember {
+  id     String @id @default(uuid())
+  teamId String
+  userId String
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  user User @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@unique([teamId, userId])
+  @@map("team_members")
+}
+
+//////////////////////
+// TOURNAMENT RESULT //
+//////////////////////
+
+model TournamentResult {
+  id           String @id @default(uuid())
+  tournamentId String
+  teamId       String @unique
+
+  score Int?
+  rank  Int?
+
+  tournament Tournament @relation(fields: [tournamentId], references: [id])
+  team       Team       @relation(fields: [teamId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tournamentId, teamId])
+  @@map("tournament_results")
+}

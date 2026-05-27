@@ -1,0 +1,119 @@
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  border: 1px solid transparent;
+  border-radius: 0.2em;
+  padding: 0.55em 0.9em;
+
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: transform 0.05s ease, opacity 0.15s ease, box-shadow 0.15s ease,
+    border-color 0.15s ease, background-color 0.15s ease;
+
+    max-width: 200px;
+}
+
+.cta--full {
+  width: 100%;
+}
+
+.cta:active {
+  transform: translateY(1px);
+}
+
+/* Focus accessible */
+.cta:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 22%, transparent);
+}
+
+/* Slots (icône à gauche/droite) */
+.cta__slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta__slot svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Contenu */
+.cta__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cta__text {
+  line-height: 1;
+}
+
+/* Spinner minimal */
+.cta__spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-top-color: currentColor;
+  animation: cta-spin 0.8s linear infinite;
+}
+
+@keyframes cta-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Variants */
+.cta--primary {
+  background: var(--primary-color);
+  color: var(--white-color);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.cta--primary:hover {
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--primary-color) 25%, transparent);
+}
+
+.cta--secondary {
+  background: var(--white-color);
+  color: var(--color-neutral);
+  border-color: var(--grey-color);
+}
+
+.cta--secondary:hover {
+  border-color: color-mix(in srgb, var(--primary-color) 45%, var(--grey-color));
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--primary-color) 12%, transparent);
+}
+
+.cta--tertiary {
+  background: var(--tertiary-color);
+  color: var(--white-color);
+}
+
+.cta--tertiary:hover {
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--tertiary-color) 25%, transparent);
+}
+
+/* Loading */
+.cta--loading {
+  cursor: progress;
+}
+
+/* Disabled */
+.cta:disabled,
+.cta--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
