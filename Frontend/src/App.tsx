@@ -55,6 +55,11 @@ const App: React.FC = () => {
         />
 
 
+        <Route
+          path='/completed-profil'
+          Component={CompletedProfil}
+        />
+
         <Route path='/' element={<Authentificated />}>
 
           <Route 
@@ -62,15 +67,12 @@ const App: React.FC = () => {
             Component={Profil}
           />
 
-          <Route 
-            path='/completed-profil'
-            Component={CompletedProfil}
-          />
 
           <Route 
             path='/tournament/:uuid/inscription'
             Component={TournamentInscription}
           />
+
         </Route>
         
         {/* Gestion des routes cotées Administration, Voir le fichier RouterAdmin.ts pour les chemins et les noms des items */}

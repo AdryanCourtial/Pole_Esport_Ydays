@@ -3,6 +3,8 @@ import MainLayout from "../../layouts/MainLayout/MainLayout";
 import { UserInfo } from "../../interfaces/users";
 import { FetchUser } from "../../api/user";
 import { useAuth } from "../../hooks/useAuth";
+import './Profil.css'
+import { CTA } from "../../components/common/Input/Cta/Cta";
 
 const Profil: React.FC = () => {
   const [userInfo, setUserInfo] = useState<UserInfo>();
@@ -16,12 +18,14 @@ const Profil: React.FC = () => {
 
   return (
     <MainLayout>
-      <div>Page de Profil</div>
-      <div>
-        <h1>
-          {userInfo?.firstName} {userInfo?.lastName}
-        </h1>
-        <button onClick={logout}> Déconnexion </button>
+      <div className="container-profil">
+          <h1>
+            {userInfo?.firstName} {userInfo?.lastName}
+          </h1>
+
+        <div>
+          <CTA onClick={logout}> Déconnexion </CTA>
+        </div>
       </div>
     </MainLayout>
   );

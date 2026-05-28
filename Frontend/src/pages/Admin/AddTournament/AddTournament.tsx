@@ -1,35 +1,35 @@
 import { CTA } from '../../../components/common/Input/Cta/Cta'
-import { TextInput } from '../../../components/common/Input/TextInput/TextInput'
-import { MultipleSelect } from '../../../components/common/MultipleSelect/MultipleSelect';
+// import { TextInput } from '../../../components/common/Input/TextInput/TextInput'
+// import { MultipleSelect } from '../../../components/common/MultipleSelect/MultipleSelect';
 import AdminLayout from '../../../layouts/AdminLayout/AdminLayout'
 import './AddTournament.css'
-import { useState } from 'react';
+// import { useState } from 'react';
 
 const AddTournament: React.FC = () => {
 
-    const [games, setGames] = useState([
-        { id: '1', label: 'Jeu 1' },
-        { id: '2', label: 'Jeu 2' },
-        { id: '3', label: 'Jeu 3' }
-    ]);
-    const [selectedGames, setSelectedGames] = useState<string[]>(['1']);
+    // const [games, setGames] = useState([
+    //     { id: '1', label: 'Jeu 1' },
+    //     { id: '2', label: 'Jeu 2' },
+    //     { id: '3', label: 'Jeu 3' }
+    // ]);
+    // const [selectedGames, setSelectedGames] = useState<string[]>(['1']);
 
-    const handleAddGame = () => {
-        const newId = `${games.length + 1}`;
-        setGames([...games, { id: newId, label: `Jeu ${newId}` }]);
-        setSelectedGames([...selectedGames, newId]);
-    };
+    // const handleAddGame = () => {
+    //     const newId = `${games.length + 1}`;
+    //     setGames([...games, { id: newId, label: `Jeu ${newId}` }]);
+    //     setSelectedGames([...selectedGames, newId]);
+    // };
 
-    const handleRemoveGame = (id: string) => {
-        setSelectedGames(selectedGames.filter(gameId => gameId !== id));
-    };
+    // const handleRemoveGame = (id: string) => {
+    //     setSelectedGames(selectedGames.filter(gameId => gameId !== id));
+    // };
 
     return (
         <AdminLayout>
             <h1>Ajouter un Tournoi</h1>
                 <div className="add-tournament-container">
 
-                <TextInput 
+                {/* <TextInput 
                     label="Nom du tournoi" 
                     placeholder="Entrez le nom du tournoi" 
                     error={undefined}
@@ -96,11 +96,11 @@ const AddTournament: React.FC = () => {
                     placeholder="Entrez le nombre maximum de joueurs pour le tournoi" 
                     error={undefined}
                     type='number'
-                />
+                /> */}
 
 
             </div>
-            
+
             <CTA variant="primary" state="default" fullWidth>
                 Créer le tournoi
             </CTA>

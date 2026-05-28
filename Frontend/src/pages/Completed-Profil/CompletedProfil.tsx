@@ -5,6 +5,8 @@ import { Sector } from "../../interfaces/sectors";
 import { FetchSectors } from "../../api/sectors";
 import { FetchAuthentification } from "../../api/authentification";
 import { useNavigate } from "react-router-dom";
+import { TextInput } from "../../components/common/Input/TextInput/TextInput";
+import { CTA } from "../../components/common/Input/Cta/Cta";
 
 const CompletedProfil: React.FC = () => {
   const navigate = useNavigate();
@@ -38,10 +40,12 @@ const CompletedProfil: React.FC = () => {
 
   return (
     <MainLayout>
-      <>
-        <form id="profile-form" onSubmit={handleSubmit}>
+      <div className="profile-form">
+        <form id="profile-form">
+
           <label htmlFor="firstName">Prénom :</label>
-          <input
+          
+          <TextInput
             type="text"
             id="firstName"
             name="firstName"
@@ -49,10 +53,11 @@ const CompletedProfil: React.FC = () => {
             onChange={handleChange}
             required
           />
+
           <br />
 
           <label htmlFor="lastName">Nom :</label>
-          <input
+          <TextInput
             type="text"
             id="lastName"
             name="lastName"
@@ -63,7 +68,7 @@ const CompletedProfil: React.FC = () => {
           <br />
 
           <label htmlFor="email">Adresse mail :</label>
-          <input
+          <TextInput
             type="email"
             id="email"
             name="email"
@@ -73,7 +78,10 @@ const CompletedProfil: React.FC = () => {
           />
           <br />
 
-          <label htmlFor="sector">Secteur :</label>
+          <label htmlFor="sector" className="form-label">
+            Secteur :
+          </label>
+          <br />
           <select
             id="sector"
             name="sector_id"
@@ -81,18 +89,21 @@ const CompletedProfil: React.FC = () => {
             onChange={handleChange}
             required    
           >
-            <option value="">-- Sélectionner un secteur --</option>
+            <option value=""> Sélectionner un secteur </option>
             {sectors.map((sector, index) => (
               <option key={index} value={sector.id}>
                 {sector.name}
               </option>
             ))}
+
+
           </select>
           <br />
 
-          <button type="submit">Soumettre</button>
+          <CTA onClick={handleSubmit}>Soumettre</CTA>
+
         </form>
-      </>
+      </div>
     </MainLayout>
   );
 };

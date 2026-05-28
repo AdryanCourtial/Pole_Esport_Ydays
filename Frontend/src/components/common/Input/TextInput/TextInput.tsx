@@ -13,6 +13,8 @@ export interface TextInputProps
   rightSlot?: React.ReactNode;
   fullWidth?: boolean;
   containerClassName?: string;
+  value: any;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
 export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
@@ -29,6 +31,8 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
       containerClassName,
       id,
       name,
+      value,
+      onChange,
       disabled,
       ...props
     },
@@ -62,6 +66,8 @@ export const TextInput = React.forwardRef<HTMLInputElement, TextInputProps>(
             id={inputId}
             name={name}
             disabled={disabled}
+            value={value}
+            onChange={onChange}
             className={["ti__input", className ?? ""].filter(Boolean).join(" ")}
             aria-invalid={effectiveState === "error" ? true : undefined}
             aria-describedby={

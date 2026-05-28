@@ -2,3 +2,25 @@ select {
     color: black;
     background-color: white;
 }
+
+.profile-form {
+    padding: 20px;
+}
+
+select {
+    width: 100%;
+    max-width: 400px;
+    padding: 4px;
+    margin-top: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    opacity: 0.8;
+}
+
+select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 20%, transparent);
+    outline: none;
+    opacity: 1;
+}
